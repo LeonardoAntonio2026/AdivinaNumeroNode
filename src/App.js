@@ -1,0 +1,16 @@
+import express from "express";
+import cors from "cors";
+import tareasRouter from "./Service/partidas.js";
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.send("Hola Mundo, desde mi servidor de express")
+});
+
+app.use("/partidas", partidasRouter);
+
+export default app;
