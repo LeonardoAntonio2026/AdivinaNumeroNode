@@ -29,8 +29,8 @@ partidasRouter.get("/", (req, res) =>{
 
 partidasRouter.post("/", (req, res)=>{
     const jugador = req.body.jugador
-    const numeroSecreto = req.body.numeroSecreto
-
+    const numeroSecreto = Math.floor(Math.random() * 10) + 1;
+    
     if(!jugador || typeof jugador != "string" || jugador.trim() == ""){
         res.status(400).json({error: "Falta el nombre del jugador"})
         return
@@ -55,7 +55,6 @@ partidasRouter.post("/", (req, res)=>{
     res.status(201).json(nueva)
 })          
     
-//adivinar numero
 partidasRouter.patch("/:id", (req, res) => {
     const id = Number(req.params.id)
 
@@ -81,7 +80,7 @@ partidasRouter.patch("/:id", (req, res) => {
 
     const intento = req.body.intento
 
-    if(isNaN(intento) || intento < 1 || intento > 100){
+    if(isNaN(intento) || intento < 1 || intento > 10){
         return res.status(400).json({error: "El intento debe ser un número entre 1 y 100"})
     }
 
